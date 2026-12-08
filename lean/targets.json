@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-125858-06BA-SahbiConjecture42BipartiteDissociationEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a graph $G$ and a positive integer $k$, a vertex set $I$ is $k$-independent if each vertex of the induced subgraph $G[I]$ has degree strictly less than $k$. Let $\\beta_k(G)$ be the maximum cardinality of a $k$-independent set.\n\nA set $S\\subseteq V(G)$ is $k$-star-forming if for every $v\\in V(G)\\setminus S$, the induced subgraph $G[S\\cup\\{v\\}]$ contains a copy of $K_{1,k}$ as a subgraph and the copy contains $v$. Extra edges among the leaves are allowed. Such a set is inclusion-minimal if no proper subset is $k$-star-forming. Let $SF_k(G)$ be the maximum cardinality of an inclusion-minimal $k$-star-forming set.\n\nFor every finite bipartite simple graph $G$, does the following equality hold?\n$$\n\\beta_2(G)=SF_2(G).\n$$",
+          "title": "Sahbi’s Conjecture 4.2 on bipartite dissociation equality",
+          "value": "The equality compares a degree constraint on an induced subgraph with the largest size of an inclusion-minimal set that forms a two-leaf star with every outside vertex. It asks whether the equality proved for chain graphs at k = 2 extends to all finite bipartite graphs."
+        },
+        "zh": {
+          "statement": "给定图 $G$ 和正整数 $k$。若诱导子图 $G[I]$ 中每个顶点的度都严格小于 $k$，则称顶点集 $I$ 为 $k$-独立集。记 $\\beta_k(G)$ 为 $k$-独立集的最大基数。\n\n若对每个 $v\\in V(G)\\setminus S$，诱导子图 $G[S\\cup\\{v\\}]$ 都含有一个经过 $v$ 的 $K_{1,k}$ 子图，则称 $S\\subseteq V(G)$ 为 $k$-星形成集。这个星形副本允许叶子之间有额外的边。若 $S$ 的每个真子集都不是 $k$-星形成集，则称 $S$ 按包含关系极小。记 $SF_k(G)$ 为按包含关系极小的 $k$-星形成集的最大基数。\n\n对任意有限二部简单图 $G$，是否都有下列等式？\n$$\n\\beta_2(G)=SF_2(G).\n$$",
+          "title": "Sahbi 猜想 4.2：二部图的解离数与上 2-星形成数相等",
+          "value": "这条等式比较诱导子图的度约束与极小 2-星形成集的最大基数，询问论文在链图上证明的 k = 2 情形能否推广到所有有限二部图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafik Sahbi"
+        ],
+        "locator": "arXiv:2610.03785v2, §4, printed p. 4, Conjecture 4.2 (Bipartite dissociation equality). See also §1, p. 1 and Definition 2.1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Rafik Sahbi posed Conjecture 4.2 in arXiv:2610.03785v2. TrureTuring formalized a direct refutation using a ten-vertex bipartite graph with β₂ ≤ 5 and SF₂ ≥ 6. Sahbi withdrew the preprint in v3 and reported disproof of the manuscript’s conjectures in the v4 arXiv comment.",
+        "revision": "419d42e676895d6275e4304d79c97e542dba82b4",
+        "sha256": "0361fcf8075a8f4be42e8b53ab5cefa647876e92c631158b9cd89c29d5e749ad"
+      },
+      "state": "preparing",
+      "target_digest": "3173eaf2f6cdedb931005243c936acc3104c2aaa91cb21219df2763f76d9ceca"
+    }
+  }
 }
