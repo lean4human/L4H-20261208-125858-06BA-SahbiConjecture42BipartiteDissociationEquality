@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k=2 the admitted selected degrees are 0 and 1.",
+      "clause": "induced-degree",
+      "conclusion": "The filter cardinality must be strictly below k.",
+      "definitions": "Filtering I by adjacency to v counts precisely the neighbors of v in G[I].",
+      "dependencies": "Mathlib SimpleGraph and Finset.filter. The predicate agrees with the pinned IsKIndependent.",
+      "hypotheses": "G is a simple graph with finite vertex set in the target. Adjacency is decidable.",
+      "nonvacuity": "The empty set satisfies the predicate. Endpoints of an edge also satisfy it at k=2.",
+      "quantifiers": "Every vertex of the selected set I is tested, including a vertex with no selected neighbors.",
+      "scope_and_credit": "Sahbi v2, §1 p. 1 defines the convention and cites Fink and Jacobson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For Fin 0 the powerset has only the empty set, so the attained maximum is zero.",
+      "clause": "independence-maximum",
+      "conclusion": "sahbiBeta is beta_k. At k=2 this is the dissociation number.",
+      "definitions": "The filter retains precisely k-independent sets and sup takes their largest cardinality.",
+      "dependencies": "Mathlib powerset, filter and Finset.sup. The certified solution proves equality with upstream beta by filter extensionality.",
+      "hypotheses": "The graph has a finite vertex set and the family contains the empty set.",
+      "nonvacuity": "On any edgeless graph the whole vertex set attains the maximum.",
+      "quantifiers": "The powerset contains every vertex set I.",
+      "scope_and_credit": "Sahbi v2, §1 p. 1 defines the maximum and identifies beta_2 with the dissociation number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=2, v may be a center with two selected neighbors or a leaf of a selected center with one other selected neighbor.",
+      "clause": "star-formation",
+      "conclusion": "The witness is a K_{1,k} subgraph containing v. Leaf-to-leaf edges are allowed.",
+      "definitions": "L has k distinct leaves, excludes the center, and every leaf is adjacent to the center.",
+      "dependencies": "Mathlib SimpleGraph and Finset. The fixed upstream starForming_two_iff verifies both alternatives of Lemma 2.2.",
+      "hypotheses": "The whole star lies in S with v adjoined, and v is a vertex of the star.",
+      "nonvacuity": "The full vertex set satisfies the predicate because it has no outside vertices.",
+      "quantifiers": "For every v outside S the existential witnesses supply a center and a finite leaf set.",
+      "scope_and_credit": "Sahbi v2, Definition 2.1 and Lemma 2.2 p. 2. Sahbi cites Chellali and Favaron for introducing star-forming sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty graph the empty set is the sole member of the minimal family.",
+      "clause": "upper-star-number",
+      "conclusion": "sahbiSF maximizes cardinality among inclusion-minimal star-forming sets.",
+      "definitions": "sahbiMinimalStarForming requires star formation and failure on every proper subset.",
+      "dependencies": "Mathlib Finset.sup. The definition of sahbiSF agrees definitionally with the pinned SF.",
+      "hypotheses": "Fin n is finite, so a star-forming set of minimum size exists and is one inclusion-minimal witness.",
+      "nonvacuity": "In an edgeless graph the full set is the unique star-forming set for k=2.",
+      "quantifiers": "Minimality examines every proper subset of S, and the maximum ranges over all minimal witnesses S.",
+      "scope_and_credit": "Sahbi v2, Definition 2.1 p. 2 specifies inclusion-minimality and maximizes the cardinalities of those sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected graphs, isolates, edgeless graphs and the empty graph are included.",
+      "clause": "bipartite-dissociation-equality",
+      "conclusion": "The target asserts beta_2(G)=SF_2(G), the proposition posed in the source.",
+      "definitions": "Colorable 2 is equivalent to bipartiteness. Fin n represents arbitrary finite vertex sets by transport along a bijection.",
+      "dependencies": "The target imports only Mathlib. The separately compiled wishpool_disproof applies the pinned StarFormingDissociationRefutation.result.",
+      "hypotheses": "Simplicity is part of SimpleGraph. Decidable adjacency is available classically without a restriction on the graph.",
+      "nonvacuity": "The ten-vertex witness admits a proper two-coloring. Its two cardinalities are unequal.",
+      "quantifiers": "The claim ranges over every n and every simple graph on Fin n, with k fixed at 2.",
+      "scope_and_credit": "Rafik Sahbi, arXiv:2610.03785v2, Conjecture 4.2 p. 4. Conjecture 4.1 quantifies over every positive k. The TrureTuring counterexample refutes both by taking k=2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f24d8ae6ebd492b998c7831645041ee92882cda0ad3d8ad17dceceb79a86174",
+  "repository": "lean4human/L4H-20261208-125858-06BA-SahbiConjecture42BipartiteDissociationEquality",
+  "reviewer_operation": "site-review-V46azXf7TzGAL8t0zzENeMtllLh1OS4fcnZopOyeAuc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v2 HTML and PDF identify Rafik Sahbi as the author and agree on the §1 finite simple graph convention, Definition 2.1 and Conjecture 4.2. The original v2 poses the full equality. The later withdrawal comment gives no individual proof or author credit. The formal target and both published languages preserve each predicate, both attained maxima and the precise bipartite scope. The independent build checks wishpool_disproof : ¬ wishpool_target_prop with the official frozen target and the pinned upstream result.",
+  "source_digest": "0361fcf8075a8f4be42e8b53ab5cefa647876e92c631158b9cd89c29d5e749ad",
+  "target_id": "proposition"
+}
