@@ -24,6 +24,30 @@
           "value": "这条等式比较诱导子图的度约束与极小 2-星形成集的最大基数，询问论文在链图上证明的 k = 2 情形能否推广到所有有限二部图。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 both maxima equal zero. An isolated vertex belongs to every star-forming set and can join a maximum dissociation set. The strict induced-degree bound excludes degree two.",
+        "correspondence": {
+          "conclusion": "Equality of the maximum dissociation-set size and the maximum size of an inclusion-minimal two-star-forming set.",
+          "correspondence": "The frozen manuscript, publication in both languages, and formal Target.lean agree. The finite graph is relabeled on Fin n, Colorable 2 encodes the bipartition, and the two maxima use the families specified by the source.",
+          "definitions": "Section 1 gives the induced-degree definition and maximum for beta. Definition 2.1 gives the star witness, inclusion-minimality and the upper star-forming cardinality. Lemma 2.2 confirms the center and leaf alternatives.",
+          "hypotheses": "Every finite bipartite simple graph is covered at k=2.",
+          "reviewer": "site-review-V46azXf7TzGAL8t0zzENeMtllLh1OS4fcnZopOyeAuc",
+          "scope": "This is the separately numbered k=2 specialization of Conjecture 4.1. Conjecture 7.2 ranges over all triangle-free graphs. Conjectures 8.4 and 8.5 restrict to grids. The chain-graph theorem covers a subclass at k=2.",
+          "source_statement": "Rafik Sahbi, arXiv:2610.03785v2, §4, Conjecture 4.2, printed p. 4, asserts beta_2(G)=SF_2(G) for every bipartite graph G. Section 1 places all graphs in the finite simple graph setting."
+        },
+        "dependencies": "The formal target uses Mathlib. The submitted solution imports Target and the fixed TrureTuring module and uses result through equality of the beta filters and definitional equality of SF. Independent compilation and the axiom check used Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "All finite simple graphs can be transported to Fin n with adjacency, subset, cardinality and coloring preserved. Every adjacency relation has a classical decision instance, and filter membership depends only on the underlying predicate.",
+        "evidence": {
+          "audit_sha256": "da0c2e59bb84907ee2ff5197c40a48ee7c5c9a04adef18988fad480eaae1968e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f24d8ae6ebd492b998c7831645041ee92882cda0ad3d8ad17dceceb79a86174"
+        },
+        "nonvacuity": "The empty set is always a k-independent candidate. The full set is star-forming and contains an inclusion-minimal star-forming subset. Both finite maxima are attained. The explicit ten-vertex bipartite example gives unequal values.",
+        "preparer": "site-publication-419d42e676895d6275e4304d79c97e542dba82b4",
+        "reviewer": "site-review-V46azXf7TzGAL8t0zzENeMtllLh1OS4fcnZopOyeAuc",
+        "source_sha256": "0361fcf8075a8f4be42e8b53ab5cefa647876e92c631158b9cd89c29d5e749ad",
+        "target_digest": "3173eaf2f6cdedb931005243c936acc3104c2aaa91cb21219df2763f76d9ceca"
+      },
       "source": {
         "authors": [
           "Rafik Sahbi"
@@ -34,7 +58,7 @@
         "revision": "419d42e676895d6275e4304d79c97e542dba82b4",
         "sha256": "0361fcf8075a8f4be42e8b53ab5cefa647876e92c631158b9cd89c29d5e749ad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3173eaf2f6cdedb931005243c936acc3104c2aaa91cb21219df2763f76d9ceca"
     }
   }
