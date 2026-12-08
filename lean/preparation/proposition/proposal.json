@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "if each vertex of the induced subgraph $G[I]$ has degree strictly less than $k$",
+      "id": "induced-degree",
+      "lean_fragment": "def sahbiKIndependent {V : Type*} [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (I : Finset V) : Prop :=\n  ∀ v ∈ I, (I.filter (G.Adj v)).card < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\beta_k(G)$ be the maximum cardinality of a $k$-independent set.",
+      "id": "independence-maximum",
+      "lean_fragment": "def sahbiBeta {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) : ℕ :=\n  (Finset.univ.powerset.filter (sahbiKIndependent G k)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the induced subgraph $G[S\\cup\\{v\\}]$ contains a copy of $K_{1,k}$ as a subgraph and the copy contains $v$.",
+      "id": "star-formation",
+      "lean_fragment": "def sahbiStarForming {V : Type*} [DecidableEq V] (G : SimpleGraph V)\n    (k : ℕ) (S : Finset V) : Prop :=\n  ∀ v, v ∉ S → ∃ (c : V) (L : Finset V), L.card = k ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a set is inclusion-minimal if no proper subset is $k$-star-forming.",
+      "id": "upper-star-number",
+      "lean_fragment": "def sahbiMinimalStarForming {V : Type*} [DecidableEq V] (G : SimpleGraph V)\n    (k : ℕ) (S : Finset V) : Prop :=\n  sahbiStarForming G k S ∧ ∀ T : Finset V, T ⊂ S → ¬ sahbiStarForming G k T\n\n/-- The largest cardinality of an inclusion-minimal k-star-forming set. -/\nnoncomputable def sahbiSF {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (sahbiMinimalStarForming G k)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite bipartite simple graph $G$, does the following equality hold?",
+      "id": "bipartite-dissociation-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Colorable 2 → sahbiBeta G 2 = sahbiSF G 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-419d42e676895d6275e4304d79c97e542dba82b4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition captures the full bipartite equality at k=2. The pinned Lean refutation uses a ten-vertex bipartite graph with beta_2 at most five and an inclusion-minimal two-star-forming set of size six.",
+      "credit": "Rafik Sahbi posed Conjecture 4.2 in arXiv:2610.03785v2 on October 6, 2026. The mathematical counterexample and its Lean certificate are documented by TrureTuring at 6a8f937d37846efcc7c664305f7b5038f5239c57. Sahbi’s v4 withdrawal comment reports disproofs without itemized arguments or attribution.",
+      "motivation": "Sahbi studies equality in the general inequality beta_k(G) ≤ SF_k(G). The chain-graph theorem gives equality at k=2 and motivates the conjecture on the whole bipartite class.",
+      "statement": "For a graph $G$ and a positive integer $k$, a vertex set $I$ is $k$-independent if each vertex of the induced subgraph $G[I]$ has degree strictly less than $k$. Let $\\beta_k(G)$ be the maximum cardinality of a $k$-independent set.\n\nA set $S\\subseteq V(G)$ is $k$-star-forming if for every $v\\in V(G)\\setminus S$, the induced subgraph $G[S\\cup\\{v\\}]$ contains a copy of $K_{1,k}$ as a subgraph and the copy contains $v$. Extra edges among the leaves are allowed. Such a set is inclusion-minimal if no proper subset is $k$-star-forming. Let $SF_k(G)$ be the maximum cardinality of an inclusion-minimal $k$-star-forming set.\n\nFor every finite bipartite simple graph $G$, does the following equality hold?\n$$\n\\beta_2(G)=SF_2(G).\n$$",
+      "title": "Sahbi’s Conjecture 4.2 on bipartite dissociation equality"
+    },
+    "zh": {
+      "contribution": "冻结命题覆盖 k=2 时所有有限二部简单图。固定 Lean 否证给出一个十顶点二部图，其解离数至多为五，并有一个包含极小的六顶点二星形成集。",
+      "credit": "Rafik Sahbi 于 2026 年 10 月 6 日在 arXiv:2610.03785v2 提出猜想 4.2。反例与 Lean 证书见 TrureTuring 固定提交 6a8f937d37846efcc7c664305f7b5038f5239c57。Sahbi 在 v4 撤回备注中报告猜想已遭否证，未附逐题论证或署名。",
+      "motivation": "Sahbi 研究一般不等式 βₖ(G) ≤ SFₖ(G) 何时取等。链图定理给出 k=2 时的等式，进而引出对所有二部图的猜想。",
+      "statement": "给定图 $G$ 和正整数 $k$。若诱导子图 $G[I]$ 中每个顶点的度都严格小于 $k$，则称顶点集 $I$ 为 $k$-独立集。记 $\\beta_k(G)$ 为 $k$-独立集的最大基数。\n\n若对每个 $v\\in V(G)\\setminus S$，诱导子图 $G[S\\cup\\{v\\}]$ 都含有一个经过 $v$ 的 $K_{1,k}$ 子图，则称 $S\\subseteq V(G)$ 为 $k$-星形成集。这个星形副本允许叶子之间有额外的边。若 $S$ 的每个真子集都不是 $k$-星形成集，则称 $S$ 按包含关系极小。记 $SF_k(G)$ 为按包含关系极小的 $k$-星形成集的最大基数。\n\n对任意有限二部简单图 $G$，是否都有下列等式？\n$$\n\\beta_2(G)=SF_2(G).\n$$",
+      "title": "Sahbi 猜想 4.2：二部图的解离数与上 2-星形成数相等"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-125858-06BA-SahbiConjecture42BipartiteDissociationEquality",
+  "review_scope": {
+    "boundary_cases": "At n=0 both maxima equal zero. An isolated vertex belongs to every star-forming set and can join a maximum dissociation set. The strict induced-degree bound excludes degree two.",
+    "correspondence": {
+      "conclusion": "Equality of the maximum dissociation-set size and the maximum size of an inclusion-minimal two-star-forming set.",
+      "correspondence": "The frozen manuscript, publication in both languages, and formal Target.lean agree. The finite graph is relabeled on Fin n, Colorable 2 encodes the bipartition, and the two maxima use the families specified by the source.",
+      "definitions": "Section 1 gives the induced-degree definition and maximum for beta. Definition 2.1 gives the star witness, inclusion-minimality and the upper star-forming cardinality. Lemma 2.2 confirms the center and leaf alternatives.",
+      "hypotheses": "Every finite bipartite simple graph is covered at k=2.",
+      "reviewer": "site-review-V46azXf7TzGAL8t0zzENeMtllLh1OS4fcnZopOyeAuc",
+      "scope": "This is the separately numbered k=2 specialization of Conjecture 4.1. Conjecture 7.2 ranges over all triangle-free graphs. Conjectures 8.4 and 8.5 restrict to grids. The chain-graph theorem covers a subclass at k=2.",
+      "source_statement": "Rafik Sahbi, arXiv:2610.03785v2, §4, Conjecture 4.2, printed p. 4, asserts beta_2(G)=SF_2(G) for every bipartite graph G. Section 1 places all graphs in the finite simple graph setting."
+    },
+    "dependencies": "The formal target uses Mathlib. The submitted solution imports Target and the fixed TrureTuring module and uses result through equality of the beta filters and definitional equality of SF. Independent compilation and the axiom check used Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "All finite simple graphs can be transported to Fin n with adjacency, subset, cardinality and coloring preserved. Every adjacency relation has a classical decision instance, and filter membership depends only on the underlying predicate.",
+    "nonvacuity": "The empty set is always a k-independent candidate. The full set is star-forming and contains an inclusion-minimal star-forming subset. Both finite maxima are attained. The explicit ten-vertex bipartite example gives unequal values.",
+    "preparer": "site-publication-419d42e676895d6275e4304d79c97e542dba82b4",
+    "reviewer": "site-review-V46azXf7TzGAL8t0zzENeMtllLh1OS4fcnZopOyeAuc",
+    "source_sha256": "0361fcf8075a8f4be42e8b53ab5cefa647876e92c631158b9cd89c29d5e749ad",
+    "target_digest": "3173eaf2f6cdedb931005243c936acc3104c2aaa91cb21219df2763f76d9ceca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafik Sahbi"
+    ],
+    "locator": "arXiv:2610.03785v2, §4, printed p. 4, Conjecture 4.2 (Bipartite dissociation equality). See also §1, p. 1 and Definition 2.1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Rafik Sahbi posed Conjecture 4.2 in arXiv:2610.03785v2. TrureTuring formalized a direct refutation using a ten-vertex bipartite graph with β₂ ≤ 5 and SF₂ ≥ 6. Sahbi withdrew the preprint in v3 and reported disproof of the manuscript’s conjectures in the v4 arXiv comment.",
+    "revision": "419d42e676895d6275e4304d79c97e542dba82b4",
+    "sha256": "0361fcf8075a8f4be42e8b53ab5cefa647876e92c631158b9cd89c29d5e749ad"
+  },
+  "source_digest": "0361fcf8075a8f4be42e8b53ab5cefa647876e92c631158b9cd89c29d5e749ad",
+  "sources": {
+    "README.md": {
+      "sha256": "0361fcf8075a8f4be42e8b53ab5cefa647876e92c631158b9cd89c29d5e749ad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Data.Finset.Powerset\n\n/-- Each vertex of the subgraph induced by I has degree strictly less than k. -/\ndef sahbiKIndependent {V : Type*} [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (I : Finset V) : Prop :=\n  ∀ v ∈ I, (I.filter (G.Adj v)).card < k\n\ninstance {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (k : ℕ) (I : Finset V) : Decidable (sahbiKIndependent G k I) :=\n  inferInstanceAs (Decidable (∀ v ∈ I, (I.filter (G.Adj v)).card < k))\n\n/-- The largest cardinality of a k-independent set. -/\ndef sahbiBeta {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) : ℕ :=\n  (Finset.univ.powerset.filter (sahbiKIndependent G k)).sup Finset.card\n\n/-- Each outside vertex v belongs to a copy of the k-leaf star in G on S ∪ {v}.\nEdges from the centre to the leaves suffice, so extra edges among the leaves are allowed. -/\ndef sahbiStarForming {V : Type*} [DecidableEq V] (G : SimpleGraph V)\n    (k : ℕ) (S : Finset V) : Prop :=\n  ∀ v, v ∉ S → ∃ (c : V) (L : Finset V), L.card = k ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L\n\n/-- A k-star-forming set with no k-star-forming proper subset. -/\ndef sahbiMinimalStarForming {V : Type*} [DecidableEq V] (G : SimpleGraph V)\n    (k : ℕ) (S : Finset V) : Prop :=\n  sahbiStarForming G k S ∧ ∀ T : Finset V, T ⊂ S → ¬ sahbiStarForming G k T\n\n/-- The largest cardinality of an inclusion-minimal k-star-forming set. -/\nnoncomputable def sahbiSF {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (sahbiMinimalStarForming G k)).sup Finset.card\n\n/-- Rafik Sahbi, arXiv:2610.03785v2, Conjecture 4.2, p. 4. Fin n represents\nevery finite vertex set up to relabelling, and a proper two-colouring expresses bipartiteness. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Colorable 2 → sahbiBeta G 2 = sahbiSF G 2\n",
+    "state": "preparing",
+    "target_digest": "3173eaf2f6cdedb931005243c936acc3104c2aaa91cb21219df2763f76d9ceca"
+  },
+  "target_id": "proposition"
+}
